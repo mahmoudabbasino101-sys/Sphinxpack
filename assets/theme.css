@@ -2,21 +2,26 @@
    SphinxPack — الثيم الموحد (كحلي غامق + ذهبي)
    بيتحمّل آخر حاجة في كل الصفحات العامة، فبيغلب على الألوان القديمة.
    ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap');
 
+/* الصفحة فاتحة (كريمي/أبيض) + الأجزاء الغامقة (الهيدر والسلايدر والفوتر…) */
 :root{
-  --bg:#031324;
-  --bg-2:#05182c;
-  --surface:#0a1a2d;
-  --surface-2:#0f2540;
-  --line:#2a3d57;
-  --line-soft:#16283f;
-  --gold:#edb756;
+  --bg:#f4ead3;
+  --bg-2:#eadcbc;
+  --deep:#0a1a2d;
+  --card-a:#fffaf0;
+  --card-b:#f8efda;
+  --surface:#fffaf0;
+  --surface-2:#eddfbf;
+  --line:#d6c298;
+  --line-soft:#e4d4ae;
+  --gold:#8a5a0a;
   --gold-hi:#f7d68a;
   --gold-lo:#c49648;
   --gold-grad:linear-gradient(180deg,#f5cf7a 0%,#e0a644 100%);
-  --text:#f6f3ea;
-  --muted:#a9b6c8;
+  --text:#14213d;
+  --muted:#5d6676;
 
   /* ربط أسماء الألوان القديمة بالألوان الجديدة */
   --paper:var(--bg);
@@ -34,6 +39,14 @@
   --shadow:0 18px 40px -18px rgba(0,0,0,.7);
 }
 
+/* المناطق الغامقة: بترجّع ألوان الكحلي/الذهبي جواها */
+header.site-header,.topbar,footer,.hp-hero,.bnav,.menu-panel,.hp-contact,.menu-top{
+  --bg:#0b1d45;--bg-2:#102a5e;--deep:#071533;--card-a:#14336f;--card-b:#0e2757;
+  --surface:#12306a;--surface-2:#1a3d82;--line:#2f4f94;--line-soft:#1b3470;
+  --gold:#f0c060;--gold-hi:#ffe19a;--gold-lo:#cf9a3e;--text:#fbf6e9;--muted:#b4c2e0;
+  color:var(--text);
+}
+
 html{background:var(--bg)}
 body{
   background:
@@ -45,16 +58,16 @@ body.has-bnav{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 @media(min-width:900px){ body.has-bnav{padding-bottom:0} }
 h1,h2,h3,h4{color:var(--text)}
 a:hover{color:inherit}
-::selection{background:var(--gold);color:#031324}
+::selection{background:var(--gold);color:var(--bg)}
 input,select,textarea{color:var(--text)}
-input::placeholder,textarea::placeholder{color:#7487a0}
+input::placeholder,textarea::placeholder{color:#8d93a0}
 select option{background:var(--surface);color:var(--text)}
 
 /* ---------- الهيدر ---------- */
-.topbar{background:#020d19;color:var(--muted);border-bottom:1px solid var(--line-soft)}
+.topbar{background:var(--deep);color:var(--muted);border-bottom:1px solid var(--line-soft)}
 .topbar a{color:var(--muted)}
 .topbar a:hover{color:var(--gold)}
-header.site-header{background:linear-gradient(180deg,#021021,#031324);border-bottom:0;position:sticky;top:0;z-index:40}
+header.site-header{background:linear-gradient(180deg,var(--deep),var(--bg));border-bottom:0;position:sticky;top:0;z-index:40}
 header.site-header::after{
   content:"";position:absolute;inset-inline:0;bottom:0;height:2px;
   background:linear-gradient(90deg,transparent,var(--gold-lo) 18%,var(--gold-hi) 50%,var(--gold-lo) 82%,transparent);
@@ -125,7 +138,7 @@ nav.cat-nav a:hover,nav.cat-nav a.active{color:var(--gold);border-bottom-color:v
 .bnav{
   position:fixed;inset-inline:0;bottom:0;z-index:50;direction:ltr;
   display:grid;grid-template-columns:repeat(5,1fr);
-  background:#010f20;border-top:2px solid var(--gold-lo);
+  background:var(--deep);border-top:2px solid var(--gold-lo);
   padding:6px 4px calc(6px + env(safe-area-inset-bottom));
 }
 .bnav a,.bnav button{
@@ -162,7 +175,7 @@ nav.cat-nav a:hover,nav.cat-nav a.active{color:var(--gold);border-bottom-color:v
 .prod-card:hover,.cat-card:hover{border-color:var(--gold);box-shadow:var(--shadow)}
 .prod-card .thumb,.cart-line .thumb,.modal-box .thumb{background:var(--surface-2)}
 .prod-card h4{color:var(--text)}
-.prod-card .stock{color:#5fd391}
+.prod-card .stock{color:#1a8a4f}
 .prod-card .stock.low{color:#ff7a6b}
 .size-tag{color:var(--gold)}
 .qty-box{border-color:var(--line)}
@@ -187,10 +200,10 @@ nav.cat-nav a:hover,nav.cat-nav a.active{color:var(--gold);border-bottom-color:v
 .drawer-close{color:var(--gold)}
 .cart-line .info .name{color:var(--text)}
 .cart-line .price{color:var(--gold)}
-.remove-line{color:#ff7a6b}
+.remove-line{color:#d3402f}
 
 /* ---------- الفوتر / التوست ---------- */
-footer{background:#020d19;color:var(--muted);border-top:2px solid var(--gold-lo)}
+footer{background:var(--deep);color:var(--muted);border-top:2px solid var(--gold-lo)}
 footer h4{color:var(--gold)}
 footer a{color:var(--muted)}
 footer a:hover{color:var(--gold)}
@@ -225,8 +238,8 @@ footer .bottom{border-top-color:var(--line-soft);color:#7e8ea5}
 .spa-links button{color:var(--gold)}
 .spa-google{background:#fff;color:#1b2540;border-color:#fff}
 .spa-google:hover{background:#eef1f6}
-.spa-msg.err{color:#ff8a7b}
-.spa-msg.ok{color:#5fd391}
+.spa-msg.err{color:#c0392b}
+.spa-msg.ok{color:#1a8a4f}
 
 /* ---------- الصفحات ذات الستايل الداخلي (حسابي، السياسات، الشكر، التتبع) ---------- */
 .acc-panel,.acc-gate,.ord,.policy-card,.thank-card{background:var(--surface) !important;border-color:var(--line) !important;color:var(--text)}
@@ -248,13 +261,42 @@ body > .card .btn.secondary{background:transparent;color:var(--gold);border:1px 
 body > .card .logo{background:transparent}
 
 /* صفحة تتبع الطلب */
-body > header:not(.site-header){background:#020d19;color:var(--gold);border-bottom:2px solid var(--gold-lo)}
+body > header:not(.site-header){background:var(--deep);color:var(--gold);border-bottom:2px solid var(--gold-lo)}
 .box .card{background:var(--surface);border-color:var(--line);color:var(--text)}
 #sub{color:var(--muted) !important}
 #map{border-color:var(--line) !important}
 
 /* زر تسجيل الخروج + روابط التواصل في القائمة الجانبية */
-.acc-logout{margin:-12px 0 22px;height:42px;padding:0 22px;border-radius:10px;background:transparent;color:#ff8a7b;border:1.5px solid #ff8a7b;font:700 14.5px 'Cairo',sans-serif;cursor:pointer;transition:background .15s,color .15s}
-.acc-logout:hover{background:#ff8a7b;color:#1a0805}
+.acc-logout{margin:-12px 0 22px;height:42px;padding:0 22px;border-radius:10px;background:transparent;color:#d3402f;border:1.5px solid #d3402f;font:700 14.5px 'Cairo',sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.acc-logout:hover{background:#d3402f;color:#fff}
 .menu-panel a.menu-ic{display:flex;align-items:center;gap:12px}
 .menu-panel a.menu-ic svg{width:22px;height:22px;color:var(--gold);flex-shrink:0}
+
+/* حالات الطلب على الخلفية الفاتحة */
+.pill.other{background:#e7ecf3;color:#3b4a60}
+.pill.new{background:#fbeccb;color:#8a5a06}
+.pill.done,.pill.paid{background:#d7f0e2;color:#14683c}
+
+
+/* =========================================================
+   هوية "كرافت ولازورد" — SphinxPack
+   ========================================================= */
+:root{--kraft:#d3a56b;--kraft-d:#a8743c;--ink:#14213d;--carnelian:#b8402a;--faience:#2a9d93}
+h1,h2,h3,.page-head h1,.hp-title,.hp-contact h2,.menu-sec h5,footer h4{font-family:'Reem Kufi','Cairo',sans-serif;letter-spacing:.2px}
+
+/* حافة الكرتون المضلّع تحت الهيدر وفوق الفوتر */
+header.site-header::after{
+  height:7px;background:repeating-linear-gradient(90deg,#d3a56b 0 6px,#a8743c 6px 9px);
+}
+footer{border-top:0;position:relative}
+footer::before{content:"";position:absolute;inset-inline:0;top:0;height:7px;background:repeating-linear-gradient(90deg,#d3a56b 0 6px,#a8743c 6px 9px)}
+.bnav{border-top:0;box-shadow:0 -4px 0 #a8743c inset}
+.bnav{border-top:6px solid;border-image:repeating-linear-gradient(90deg,#d3a56b 0 6px,#a8743c 6px 9px) 6}
+
+/* أزرار بشكل "ملصق مطبوع": حواف مربّعة وظل سفلي سميك */
+.btn-amber,.btn-ink,.spa-btn,.acc-save,.hp-wa,.hp-cta{
+  border-radius:10px;box-shadow:0 4px 0 #8a5a0a;transition:transform .12s,box-shadow .12s;
+}
+.btn-amber:hover,.btn-ink:hover,.spa-btn:hover,.hp-wa:hover,.hp-cta:hover{transform:translateY(2px);box-shadow:0 2px 0 #8a5a0a}
+.btn-amber:active,.hp-cta:active{transform:translateY(4px);box-shadow:0 0 0 #8a5a0a}
+.acc-save,.acc-empty a{box-shadow:0 4px 0 #8a5a0a !important;border-radius:10px !important}
