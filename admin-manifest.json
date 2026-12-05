@@ -1,0 +1,19 @@
+{
+  "name": "لوحة تحكم SphinxPack",
+  "short_name": "SphinxPack Admin",
+  "description": "لوحة تحكم إدارة منتجات وطلبات SphinxPack",
+  "start_url": "admin.html",
+  "scope": "./admin",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#031324",
+  "theme_color": "#031324",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    { "src": "assets/images/admin-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/images/admin-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/images/admin-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/images/admin-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

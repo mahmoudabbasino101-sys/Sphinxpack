@@ -6,6 +6,14 @@
 <title>لوحة تحكم SphinxPack</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/images/sphinx-logo.png">
+<!-- PWA: تثبيت صفحة الأدمن كتطبيق على الموبايل -->
+<link rel="manifest" href="admin-manifest.json">
+<meta name="theme-color" content="#031324">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SphinxPack Admin">
+<link rel="apple-touch-icon" href="assets/images/admin-icon-180.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1700,6 +1708,32 @@ function renderAccountsView() {
     </tr>`).join("") : `<tr class="empty-row"><td colspan="5">مفيش مبيعات في الشهر ده</td></tr>`;
 }
 document.getElementById("accounts-month-select").addEventListener("change", renderAccountsView);
+</script>
+<button id="pwa-install-btn" type="button" style="display:none;position:fixed;left:16px;bottom:16px;z-index:9999;padding:11px 18px;border:0;border-radius:999px;background:linear-gradient(180deg,#f5cf7a,#e0a644);color:#1a1205;font:700 14px 'Cairo',sans-serif;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);cursor:pointer">
+  <i class="fa-solid fa-download" style="margin-inline-end:6px"></i>تثبيت التطبيق على الموبايل
+</button>
+<script>
+  // تسجيل الـ Service Worker الخاص بالأدمن بس (نطاقه مقفول على admin.html ومش بيأثر على باقي الموقع)
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("admin-sw.js", { scope: "./admin" }).catch(() => {});
+  }
+
+  // زرار "تثبيت التطبيق" (Android/Chrome) — بيظهر بس لو المتصفح بيدعم التثبيت
+  let deferredPrompt = null;
+  const installBtn = document.getElementById("pwa-install-btn");
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = "inline-flex";
+  });
+  installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.style.display = "none";
+  });
+  window.addEventListener("appinstalled", () => { installBtn.style.display = "none"; });
 </script>
 </body>
 </html>
